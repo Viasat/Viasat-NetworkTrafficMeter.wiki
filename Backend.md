@@ -43,5 +43,10 @@ When researching the possible alternatives for replacing Scapy, a few tools were
 
 Taking into consideration the complexity of using each tool with the intent of capturing packets and sending them to the API, as well as the addition of dependencies into the application, so far, **TCPDUMP** seems to be the best replacement, although more tests are necessary to determine if it can run on Windows.
 
+# Implementation with Go
+As per suggested in the meetings, the packet sniffing solution and API are being refactored in Go. Initially, for the packet sniffer, a Go wrapper would have to be created for [libpcap](https://github.com/the-tcpdump-group/libpcap), where the bulk of the work would be handled by the C code.
+
+Before doing so, an already existing solution in Go called [GoPacket](https://github.com/google/gopacket) was initially used. Performing the same test as performed in Python results roughly the same packet loss, which indicates that either the underlying code (libpcap) has a problem with capturing high volumes of network traffic or the current Go code has inefficiencies (such as constant use of `stdout` for testing purposes) that bottlenecks the performance, which is more likely.
+
 
 
