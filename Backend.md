@@ -46,7 +46,9 @@ Taking into consideration the complexity of using each tool with the intent of c
 # Implementation with Go
 As per suggested in the meetings, the packet sniffing solution and API are being refactored in Go. Initially, for the packet sniffer, a Go wrapper would have to be created for [libpcap](https://github.com/the-tcpdump-group/libpcap), where the bulk of the work would be handled by the C code.
 
-Before doing so, an already existing solution in Go called [GoPacket](https://github.com/google/gopacket) was initially used. Performing the same test as performed in Python results roughly the same packet loss, which indicates that either the underlying code (libpcap) has a problem with capturing high volumes of network traffic or the current Go code has inefficiencies (such as constant use of `stdout` for testing purposes) that bottlenecks the performance, which is more likely.
+Before doing so, an already existing solution in Go called [GoPacket](https://github.com/google/gopacket) was initially used. Performing the same test as performed in Python results in roughly the same packet loss, which indicates that either the underlying code (libpcap) has a problem with capturing high volumes of network traffic or the current Go code has inefficiencies (such as constant use of `stdout` for testing purposes) that bottlenecks the performance, which is more likely.
+
+[This thread](https://groups.google.com/g/golang-nuts/c/MOUEqi-b1S0?pli=1) suggests a couple of changes to improve performance, as well as comparing the performance using only the C code in order to verify if the problem is not in the machine running the code.
 
 
 
