@@ -1,7 +1,7 @@
 This wiki page serves to instruct how to use the application's REST API, as well as to document each endpoint's functionality.
 
 # Usage
-### Connecting to the web server
+## Connecting to the web server
 By default, the web server runs on address `http://localhost:50000/`. You can change the address in the `webserver.go` file (look for the `router.Run` line). All endpoints listed in this page are executed by appending the endpoint address to the base server URL (that is, the endpoint `/devices` is acessed with the URL `http://localhost:50000/devices`
 
 ## Check your list of network interfaces
