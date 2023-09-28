@@ -17,10 +17,10 @@ Connect to the Websocket in the address `ws://localhost:50000/ws` to view your n
 The application stores your network activity in a database every 5 minutes. This database is local and can be only accessed from your machine. It is located in the application's folder and is named `database.db`. You can check for individual applications, subprocesses, protocols and hosts as well as network consumption statistics associated with them using the endpoints below.
 
 # Endpoints
-## Devices
+# Devices
 This section covers all endpoints related to retrieving and setting network devices.
-### GET
-* `/devices`
+## GET
+### `/devices`
   * Returns a list of all network interfaces available to be monitored on this machine.
   * Path Parameters: None
   * Query Parameters: None
@@ -43,11 +43,11 @@ This section covers all endpoints related to retrieving and setting network devi
 {"error": "Unable to retrieve interfaces"}
 ```
 
-### POST
-* `/devices`
+## POST
+### `/devices`
   * Set the desired network interface.
   * Body Parameters: 
-    *`interface`: `string` -> Network interface's address.
+    *`interface`: `string` -> Network interface's address. (**Mandatory**)
   * On successful request:
     * HTTP Code: 200 OK
     * Response Body: 
@@ -64,4 +64,157 @@ This section covers all endpoints related to retrieving and setting network devi
 {"error": "Unable to retrieve interfaces"}
 ```
 
+# Active Processes (Application)
+This section covers all endpoints related to retrieving entries and statistics related to the active processes (i.e. applications running on your machine).
+
+## GET
+### `/active-processes`
+  * Returns a list of all applications stored in the database. A timeframe can be used to filter the applications.
+  * Query Parameters:
+    * `initialDate`: `number` -> Initial time in the timeframe, in Unix timestamp in millis
+    * `endDate`: `number` -> Final time in the timeframe, in Unix timestamp in millis
+  * On successful request:
+    * HTTP Code: 200 OK
+    * Response Body: 
+```json
+[
+{
+        "name": "App name",
+        "update_time": "Last time updated",
+        "upload": "Total upload",
+        "download": "Total download",
+        "processes": {
+            "PID": {
+                "pid": "PID",
+                "create_time": "Time of creation",
+                "upload": "Total upload",
+                "download": "Total download"
+            }
+        },
+        "protocols": {
+            "protocol": {
+                "protocol_name": "protocol",
+                "upload": "Total upload",
+                "download": "Total download"
+            }
+        },
+        "hosts": {
+            "host": {
+                "host_name": "host",
+                "upload": "Total upload",
+                "download": "Total download"
+            }
+        }
+    },
+]
+```
+  * On failed request:
+    * HTTP Code: 500 Internal Server Error
+    * Response Body:
+```json
+{"error": "SQL Error Message"}
+```
+
+### `/active-processes/:name`
+  * Returns a list of all applications with the given name stored in the database. A timeframe can be used to filter the applications.
+  * Path Parameters:
+    * `name`: `string` -> Full name of the application, including the extension
+  * Query Parameters:
+    * `initialDate`: `number` -> Initial time in the timeframe, in Unix timestamp in millis
+    * `endDate`: `number` -> Final time in the timeframe, in Unix timestamp in millis
+  * On successful request:
+    * HTTP Code: 200 OK
+    * Response Body: 
+```json
+[
+{
+        "name": "App name",
+        "update_time": "Last time updated",
+        "upload": "Total upload",
+        "download": "Total download",
+        "processes": {
+            "PID": {
+                "pid": "PID",
+                "create_time": "Time of creation",
+                "upload": "Total upload",
+                "download": "Total download"
+            }
+        },
+        "protocols": {
+            "protocol": {
+                "protocol_name": "protocol",
+                "upload": "Total upload",
+                "download": "Total download"
+            }
+        },
+        "hosts": {
+            "host": {
+                "host_name": "host",
+                "upload": "Total upload",
+                "download": "Total download"
+            }
+        }
+    },
+]
+```
+  * On failed request:
+    * HTTP Code: 500 Internal Server Error
+    * Response Body:
+```json
+{"error": "SQL Error Message"}
+```
+
+### `/active-processes/statistics/:name`
+  * Returns a network consumption statistics regarding a given application stored in the database. A timeframe can be used to filter the applications.
+  * Path Parameters:
+    * `name`: `string` -> Full name of the application, including the extension
+  * Query Parameters:
+    * `initialDate`: `number` -> Initial time in the timeframe, in Unix timestamp in millis
+    * `endDate`: `number` -> Final time in the timeframe, in Unix timestamp in millis
+  * On successful request:
+    * HTTP Code: 200 OK
+    * Response Body: 
+```json
+{
+    "Application name": {
+        "name": "Application name",
+        "total_upload": "Total upload",
+        "total_download": "Total download",
+        "total": "Sum of upload and download"
+    }
+}
+```
+  * On failed request:
+    * HTTP Code: 500 Internal Server Error
+    * Response Body:
+```json
+{"error": "No data available"}
+```
+
+### `/active-processes/statistics/entries`
+  * Returns a network consumption statistics of all applications stored in the database. A timeframe can be used to filter the applications.
+  * Query Parameters:
+    * `initialDate`: `number` -> Initial time in the timeframe, in Unix timestamp in millis
+    * `endDate`: `number` -> Final time in the timeframe, in Unix timestamp in millis
+  * On successful request:
+    * HTTP Code: 200 OK
+    * Response Body: 
+```json
+[
+    {
+        "Application name": {
+            "name": "Application name",
+            "total_upload": "Total upload",
+            "total_download": "Total download",
+            "total": "Sum of upload and download"
+        }
+    },
+]
+```
+  * On failed request:
+    * HTTP Code: 500 Internal Server Error
+    * Response Body:
+```json
+{"error": "No data available"}
+```
 
