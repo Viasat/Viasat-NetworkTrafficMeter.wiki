@@ -17,3 +17,51 @@ Connect to the Websocket in the address `ws://localhost:50000/ws` to view your n
 The application stores your network activity in a database every 5 minutes. This database is local and can be only accessed from your machine. It is located in the application's folder and is named `database.db`. You can check for individual applications, subprocesses, protocols and hosts as well as network consumption statistics associated with them using the endpoints below.
 
 # Endpoints
+## Devices
+This section covers all endpoints related to retrieving and setting network devices.
+### GET
+* `/devices`
+  * Returns a list of all network interfaces available to be monitored on this machine.
+  * Path Parameters: None
+  * Query Parameters: None
+  * On successful request:
+    * HTTP Code: 200 OK
+    * Response Body: 
+```json
+[
+  {
+    "Index": 0,
+    "Description": "WAN Miniport (Network Monitor)",
+    "Name": "\\Device\\NPF_{1A3E904F-98BA-45C9-BEB9-2F84CDA9F142}"
+  }
+]
+```
+  * On failed request:
+    * HTTP Code: 404 Not Found
+    * Response Body:
+```json
+{"error": "Unable to retrieve interfaces"}
+```
+
+### POST
+* `/devices`
+  * Set the desired network interface.
+  * Body Parameters: 
+    *`interface`: `string` -> Network interface's address.
+  * On successful request:
+    * HTTP Code: 200 OK
+    * Response Body: 
+```json
+{"message": "Device set"}
+```
+  * On failed request:
+    * HTTP Code: 404 Not Found
+    * Response Body:
+```json
+{"error": "Unable to locate device"}
+```
+```json
+{"error": "Unable to retrieve interfaces"}
+```
+
+
