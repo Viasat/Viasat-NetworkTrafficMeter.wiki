@@ -9,7 +9,7 @@ Make a GET request to `/devices` to get a list of all network interfaces that ca
 **Warning:** The addresses contain double backslashes (`\\`). This is to indicate a normal, single backslash, but the API returns the addresses with double backslashes. When setting the desired network interface, you must send the address with **a single backslash!**
 
 ## Set the desired network interface
-Make a POST request to /devices. The request's body must contain an "interface" (case-sensitive) field, and its value should be the desired network interface's address.  
+Make a POST request to `/devices`. The request's body must contain an "interface" (case-sensitive) field, and its value should be the desired network interface's address.  
 If you get a message back from the server saying `Device set`, you're good to go!
 ## Check your network activity in real time
 Connect to the Websocket in the address `ws://localhost:50000/ws` to view your network activity. The websocket outputs the accumulated network activity within the previous second. This lets you view each application's network consumption as well as each subprocess, protocol and host activity associated to it.
