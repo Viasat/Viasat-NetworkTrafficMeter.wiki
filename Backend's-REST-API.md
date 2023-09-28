@@ -30,9 +30,9 @@ This section covers all endpoints related to retrieving and setting network devi
 ```json
 [
   {
-    "Index": 0,
-    "Description": "WAN Miniport (Network Monitor)",
-    "Name": "\\Device\\NPF_{1A3E904F-98BA-45C9-BEB9-2F84CDA9F142}"
+    "Index": "indexNumber",
+    "Description": "Device's name identification",
+    "Name": "Device's address"
   }
 ]
 ```
