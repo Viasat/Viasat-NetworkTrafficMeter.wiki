@@ -141,7 +141,7 @@ This section covers all endpoints related to retrieving entries and statistics r
 {"error": "SQL Error Message"}
 ```
 
-### `/active-processes/:name`
+### `/active-processes/{name}`
   * Returns a list of all applications of a given name stored in the database. A time frame can be used to filter the applications.
   * Path Parameters:
     * `name`: `string` -> Full name of the application, including the extension
@@ -190,7 +190,7 @@ This section covers all endpoints related to retrieving entries and statistics r
 {"error": "SQL Error Message"}
 ```
 
-### `/active-processes/statistics/:name`
+### `/active-processes/statistics/{name}`
   * Returns a network consumption statistics of a given application stored in the database. A time frame can be used to filter the applications.
   * Path Parameters:
     * `name`: `string` -> Full name of the application, including the extension
@@ -275,7 +275,7 @@ This section covers all endpoints related to retrieving entries and statistics r
 {"error": "SQL Error Message"}
 ```
 
-### `/processes/:pid`
+### `/processes/{pid}`
   * Returns a list of all processes of a given PID stored in the database. A time frame can be used to filter the applications.
   * Path Parameters:
     * `pid`: `number` -> The process' ID
@@ -304,7 +304,7 @@ This section covers all endpoints related to retrieving entries and statistics r
 {"error": "SQL Error Message"}
 ```
 
-### `/processes/statistics/:pid`
+### `/processes/statistics/{pid}`
   * Returns a network consumption statistics regarding a given process stored in the database. A time frame can be used to filter the applications.
   * Path Parameters:
     * `pid`: `number` -> The process' ID
@@ -389,7 +389,7 @@ This section covers all endpoints related to retrieving entries and statistics r
 {"error": "SQL Error Message"}
 ```
 
-### `/protocols/:name`
+### `/protocols/{name}`
   * Returns a list of all protocols of a given name stored in the database. A time frame can be used to filter the applications.
   * Path Parameters:
     * `name`: `string` -> The protocol name. This parameter must be formatted as `port_number(protocol_name)`, like `443(https)`.
@@ -417,7 +417,7 @@ This section covers all endpoints related to retrieving entries and statistics r
 {"error": "SQL Error Message"}
 ```
 
-### `/protocols/statistics/:name`
+### `/protocols/statistics/{name}`
   * Returns a network consumption statistics regarding a given protocol stored in the database. A time frame can be used to filter the applications.
   * Path Parameters:
     * `name`: `string` -> The protocol name. This parameter must be formatted as `port_number(protocol_name)`, like `443(https)`.
@@ -501,7 +501,7 @@ This section covers all endpoints related to retrieving entries and statistics r
 {"error": "SQL Error Message"}
 ```
 
-### `/hosts/:name`
+### `/hosts/{name}`
   * Returns a list of all hosts of a given name stored in the database. A time frame can be used to filter the applications.
   * Path Parameters:
     * `name`: `string` -> The remote host's IP address.
@@ -529,7 +529,7 @@ This section covers all endpoints related to retrieving entries and statistics r
 {"error": "SQL Error Message"}
 ```
 
-### `/hosts/statistics/:name`
+### `/hosts/statistics/{name}`
   * Returns a network consumption statistics regarding a given host stored in the database. A time frame can be used to filter the applications.
   * Path Parameters:
     * `name`: `string` -> The remote host's IP address.
