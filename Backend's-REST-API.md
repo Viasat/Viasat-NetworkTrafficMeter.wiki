@@ -341,14 +341,14 @@ This section covers all endpoints related to retrieving entries and statistics r
     * Response Body: 
 ```json
 [
-        {
-                "PID": {
-                        "pid": "PID",
-                        "create_time": "Time of creation",
-                        "upload": "Total upload",
-                        "download": "Total download"
-                }
-        },
+{
+        "PID": {
+                "pid": "PID",
+                "create_time": "Time of creation",
+                "upload": "Total upload",
+                "download": "Total download"
+        }
+},
 ]
 ```
   * On failed request:
