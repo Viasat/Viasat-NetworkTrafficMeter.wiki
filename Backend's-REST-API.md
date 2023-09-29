@@ -582,4 +582,24 @@ This section covers all endpoints related to retrieving entries and statistics r
 ```json
 {"error": "No data available"}
 ```
+# Delete entries
+This section covers all endpoints related to deleting entries from the database. The DELETE operation is performed on the "active_process" table of the database, but since the "process_data", "protocol_data" and "host_data" foreign keys are set to cascade on delete, all related entries on these tables are deleted as well. When a DELETE operation is performed, a VACUUM operation is also performed to reduce the database size on disk.
 
+## DELETE
+### `/delete`
+  * Deletes all entries from the tables `active_process`, `process_data`, `protocol_data` and `host_data`. A time frame can be used to filter the applications.
+  * Query Parameters:
+    * `initialDate`: `number` -> Initial time in the timeframe, in Unix timestamp in millis
+    * `endDate`: `number` -> Final time in the timeframe, in Unix timestamp in millis
+  * On successful request:
+    * HTTP Code: 200 OK
+    * Response Body: 
+```json
+{"message": "Entries deleted sucessfully"}
+```
+  * On failed request:
+    * HTTP Code: 500 Internal Server Error
+    * Response Body:
+```json
+{"error": "SQL Error Message"}
+```
