@@ -317,10 +317,10 @@ This section covers all endpoints related to retrieving entries and statistics r
 ```json
 {
         "PID": {
-                "pid": "PID",
-                "create_time": "Time of creation",
-                "upload": "Total upload",
-                "download": "Total download"
+                "name": "PID",
+                "total_upload": "Total upload",
+                "total_download": "Total download",
+                "total": "Sum of upload and download"
         }
 }
 ```
@@ -343,10 +343,10 @@ This section covers all endpoints related to retrieving entries and statistics r
 [
 {
         "PID": {
-                "pid": "PID",
-                "create_time": "Time of creation",
-                "upload": "Total upload",
-                "download": "Total download"
+                "name": "PID",
+                "total_upload": "Total upload",
+                "total_download": "Total download",
+                "total": "Sum of upload and download"
         }
 },
 ]
@@ -429,10 +429,11 @@ This section covers all endpoints related to retrieving entries and statistics r
     * Response Body: 
 ```json
 {
-        "Protocol": {
-                "protocol_name": "Protocol",
-                "upload": "Total upload",
-                "download": "Total download"
+        "PID": {
+                "name": "PID",
+                "total_upload": "Total upload",
+                "total_download": "Total download",
+                "total": "Sum of upload and download"
         }
 }
 ```
@@ -454,10 +455,11 @@ This section covers all endpoints related to retrieving entries and statistics r
 ```json
 [
 {
-        "Protocol": {
-                "protocol_name": "Protocol",
-                "upload": "Total upload",
-                "download": "Total download"
+        "PID": {
+                "name": "PID",
+                "total_upload": "Total upload",
+                "total_download": "Total download",
+                "total": "Sum of upload and download"
         }
 },
 ]
