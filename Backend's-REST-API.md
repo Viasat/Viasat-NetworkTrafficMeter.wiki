@@ -471,3 +471,115 @@ This section covers all endpoints related to retrieving entries and statistics r
 {"error": "No data available"}
 ```
 
+# Hosts
+This section covers all endpoints related to retrieving entries and statistics related to the remote hosts that were contacted during a communication. The host can be an IPv4 or an IPv6 address.
+
+## GET
+### `/hosts`
+  * Returns a list of all hosts stored in the database. A time frame can be used to filter the applications.
+  * Query Parameters:
+    * `initialDate`: `number` -> Initial time in the timeframe, in Unix timestamp in millis
+    * `endDate`: `number` -> Final time in the timeframe, in Unix timestamp in millis
+  * On successful request:
+    * HTTP Code: 200 OK
+    * Response Body: 
+```json
+[
+{
+        "Host": {
+                "host_name": "Host",
+                "upload": "Total upload",
+                "download": "Total download"
+        }
+},
+]
+```
+  * On failed request:
+    * HTTP Code: 500 Internal Server Error
+    * Response Body:
+```json
+{"error": "SQL Error Message"}
+```
+
+### `/hosts/:name`
+  * Returns a list of all hosts of a given name stored in the database. A time frame can be used to filter the applications.
+  * Path Parameters:
+    * `name`: `string` -> The remote host's IP address.
+  * Query Parameters:
+    * `initialDate`: `number` -> Initial time in the timeframe, in Unix timestamp in millis
+    * `endDate`: `number` -> Final time in the timeframe, in Unix timestamp in millis
+  * On successful request:
+    * HTTP Code: 200 OK
+    * Response Body: 
+```json
+[
+{
+        "Host": {
+                "host_name": "Host",
+                "upload": "Total upload",
+                "download": "Total download"
+        }
+},
+]
+```
+  * On failed request:
+    * HTTP Code: 500 Internal Server Error
+    * Response Body:
+```json
+{"error": "SQL Error Message"}
+```
+
+### `/hosts/statistics/:name`
+  * Returns a network consumption statistics regarding a given host stored in the database. A time frame can be used to filter the applications.
+  * Path Parameters:
+    * `name`: `string` -> The remote host's IP address.
+  * Query Parameters:
+    * `initialDate`: `number` -> Initial time in the timeframe, in Unix timestamp in millis
+    * `endDate`: `number` -> Final time in the timeframe, in Unix timestamp in millis
+  * On successful request:
+    * HTTP Code: 200 OK
+    * Response Body: 
+```json
+{
+        "Host": {
+                "name": "Host",
+                "total_upload": "Total upload",
+                "total_download": "Total download",
+                "total": "Sum of upload and download"
+        }
+}
+```
+  * On failed request:
+    * HTTP Code: 500 Internal Server Error
+    * Response Body:
+```json
+{"error": "No data available"}
+```
+
+### `/hosts/statistics/entries`
+  * Returns a network consumption statistics of all hosts stored in the database. A time frame can be used to filter the applications.
+  * Query Parameters:
+    * `initialDate`: `number` -> Initial time in the timeframe, in Unix timestamp in millis
+    * `endDate`: `number` -> Final time in the timeframe, in Unix timestamp in millis
+  * On successful request:
+    * HTTP Code: 200 OK
+    * Response Body: 
+```json
+[
+{
+        "Host": {
+                "name": "Host",
+                "total_upload": "Total upload",
+                "total_download": "Total download",
+                "total": "Sum of upload and download"
+        }
+},
+]
+```
+  * On failed request:
+    * HTTP Code: 500 Internal Server Error
+    * Response Body:
+```json
+{"error": "No data available"}
+```
+
