@@ -64,12 +64,38 @@ This section covers all endpoints related to retrieving and setting network devi
 {"error": "Unable to retrieve interfaces"}
 ```
 
+# Statistics
+This section covers all endpoints related to retrieving network consumption statistics.
+
+## GET
+### `/statistics`
+  * Returns the total network consumption divided by download and upload. A time frame can be used to filter the results.
+  * Query Parameters:
+    * `initialDate`: `number` -> Initial time in the timeframe, in Unix timestamp in millis
+    * `endDate`: `number` -> Final time in the timeframe, in Unix timestamp in millis
+  * On successful request:
+    * HTTP Code: 200 OK
+    * Response Body: 
+```json
+{
+    "total_upload": "Total upload",
+    "total_download": "Total download",
+    "total": "Sum of download and upload"
+}
+```
+  * On failed request:
+    * HTTP Code: 500 Internal Server Error
+    * Response Body:
+```json
+{"error": "SQL Error Message"}
+```
+
 # Active Processes (Application)
 This section covers all endpoints related to retrieving entries and statistics related to the active processes (i.e. applications running on your machine).
 
 ## GET
 ### `/active-processes`
-  * Returns a list of all applications stored in the database. A timeframe can be used to filter the applications.
+  * Returns a list of all applications stored in the database. A time frame can be used to filter the applications.
   * Query Parameters:
     * `initialDate`: `number` -> Initial time in the timeframe, in Unix timestamp in millis
     * `endDate`: `number` -> Final time in the timeframe, in Unix timestamp in millis
@@ -116,7 +142,7 @@ This section covers all endpoints related to retrieving entries and statistics r
 ```
 
 ### `/active-processes/:name`
-  * Returns a list of all applications with the given name stored in the database. A timeframe can be used to filter the applications.
+  * Returns a list of all applications of a given name stored in the database. A time frame can be used to filter the applications.
   * Path Parameters:
     * `name`: `string` -> Full name of the application, including the extension
   * Query Parameters:
@@ -165,7 +191,7 @@ This section covers all endpoints related to retrieving entries and statistics r
 ```
 
 ### `/active-processes/statistics/:name`
-  * Returns a network consumption statistics regarding a given application stored in the database. A timeframe can be used to filter the applications.
+  * Returns a network consumption statistics of a given application stored in the database. A time frame can be used to filter the applications.
   * Path Parameters:
     * `name`: `string` -> Full name of the application, including the extension
   * Query Parameters:
@@ -192,7 +218,7 @@ This section covers all endpoints related to retrieving entries and statistics r
 ```
 
 ### `/active-processes/statistics/entries`
-  * Returns a network consumption statistics of all applications stored in the database. A timeframe can be used to filter the applications.
+  * Returns a network consumption statistics of all applications stored in the database. A time frame can be used to filter the applications.
   * Query Parameters:
     * `initialDate`: `number` -> Initial time in the timeframe, in Unix timestamp in millis
     * `endDate`: `number` -> Final time in the timeframe, in Unix timestamp in millis
@@ -218,3 +244,116 @@ This section covers all endpoints related to retrieving entries and statistics r
 {"error": "No data available"}
 ```
 
+# Processes (Application's individual processes)
+This section covers all endpoints related to retrieving entries and statistics related to the individual processes of an application.
+
+## GET
+### `/processes`
+  * Returns a list of all processes stored in the database. A time frame can be used to filter the applications.
+  * Query Parameters:
+    * `initialDate`: `number` -> Initial time in the timeframe, in Unix timestamp in millis
+    * `endDate`: `number` -> Final time in the timeframe, in Unix timestamp in millis
+  * On successful request:
+    * HTTP Code: 200 OK
+    * Response Body: 
+```json
+[
+{
+        "PID": {
+                "pid": "PID",
+                "create_time": "Time of creation",
+                "upload": "Total upload",
+                "download": "Total download"
+        }
+},
+]
+```
+  * On failed request:
+    * HTTP Code: 500 Internal Server Error
+    * Response Body:
+```json
+{"error": "SQL Error Message"}
+```
+
+### `/processes/:pid`
+  * Returns a list of all processes of a given PID stored in the database. A time frame can be used to filter the applications.
+  * Path Parameters:
+    * `pid`: `number` -> The process' ID
+  * Query Parameters:
+    * `initialDate`: `number` -> Initial time in the timeframe, in Unix timestamp in millis
+    * `endDate`: `number` -> Final time in the timeframe, in Unix timestamp in millis
+  * On successful request:
+    * HTTP Code: 200 OK
+    * Response Body: 
+```json
+[
+{
+        "PID": {
+                "pid": "PID",
+                "create_time": "Time of creation",
+                "upload": "Total upload",
+                "download": "Total download"
+        }
+},
+]
+```
+  * On failed request:
+    * HTTP Code: 500 Internal Server Error
+    * Response Body:
+```json
+{"error": "SQL Error Message"}
+```
+
+### `/processes/statistics/:pid`
+  * Returns a network consumption statistics regarding a given process stored in the database. A time frame can be used to filter the applications.
+  * Path Parameters:
+    * `pid`: `number` -> The process' ID
+  * Query Parameters:
+    * `initialDate`: `number` -> Initial time in the timeframe, in Unix timestamp in millis
+    * `endDate`: `number` -> Final time in the timeframe, in Unix timestamp in millis
+  * On successful request:
+    * HTTP Code: 200 OK
+    * Response Body: 
+```json
+{
+        "PID": {
+                "pid": "PID",
+                "create_time": "Time of creation",
+                "upload": "Total upload",
+                "download": "Total download"
+        }
+}
+```
+  * On failed request:
+    * HTTP Code: 500 Internal Server Error
+    * Response Body:
+```json
+{"error": "No data available"}
+```
+
+### `/processes/statistics/entries`
+  * Returns a network consumption statistics of all processes stored in the database. A time frame can be used to filter the applications.
+  * Query Parameters:
+    * `initialDate`: `number` -> Initial time in the timeframe, in Unix timestamp in millis
+    * `endDate`: `number` -> Final time in the timeframe, in Unix timestamp in millis
+  * On successful request:
+    * HTTP Code: 200 OK
+    * Response Body: 
+```json
+[
+        {
+                "PID": {
+                        "pid": "PID",
+                        "create_time": "Time of creation",
+                        "upload": "Total upload",
+                        "download": "Total download"
+                }
+        },
+]
+```
+  * On failed request:
+    * HTTP Code: 500 Internal Server Error
+    * Response Body:
+```json
+{"error": "No data available"}
+```
