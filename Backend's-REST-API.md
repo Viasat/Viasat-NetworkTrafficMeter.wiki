@@ -357,3 +357,115 @@ This section covers all endpoints related to retrieving entries and statistics r
 ```json
 {"error": "No data available"}
 ```
+
+
+# Protocols
+This section covers all endpoints related to retrieving entries and statistics related to the Application Layer protocols used during communication. The protocol can be either the well known name of a given port, or only the port number. The port number used is always from the remote host.
+
+## GET
+### `/protocols`
+  * Returns a list of all protocols stored in the database. A time frame can be used to filter the applications.
+  * Query Parameters:
+    * `initialDate`: `number` -> Initial time in the timeframe, in Unix timestamp in millis
+    * `endDate`: `number` -> Final time in the timeframe, in Unix timestamp in millis
+  * On successful request:
+    * HTTP Code: 200 OK
+    * Response Body: 
+```json
+[
+{
+        "Protocol": {
+                "protocol_name": "Protocol",
+                "upload": "Total upload",
+                "download": "Total download"
+        }
+},
+]
+```
+  * On failed request:
+    * HTTP Code: 500 Internal Server Error
+    * Response Body:
+```json
+{"error": "SQL Error Message"}
+```
+
+### `/protocols/:name`
+  * Returns a list of all protocols of a given name stored in the database. A time frame can be used to filter the applications.
+  * Path Parameters:
+    * `name`: `string` -> The protocol name. This parameter must be formatted as `port_number(protocol_name)`, like `443(https)`.
+  * Query Parameters:
+    * `initialDate`: `number` -> Initial time in the timeframe, in Unix timestamp in millis
+    * `endDate`: `number` -> Final time in the timeframe, in Unix timestamp in millis
+  * On successful request:
+    * HTTP Code: 200 OK
+    * Response Body: 
+```json
+[
+{
+        "Protocol": {
+                "protocol_name": "Protocol",
+                "upload": "Total upload",
+                "download": "Total download"
+        }
+},
+]
+```
+  * On failed request:
+    * HTTP Code: 500 Internal Server Error
+    * Response Body:
+```json
+{"error": "SQL Error Message"}
+```
+
+### `/protocols/statistics/:name`
+  * Returns a network consumption statistics regarding a given protocol stored in the database. A time frame can be used to filter the applications.
+  * Path Parameters:
+    * `name`: `string` -> The protocol name. This parameter must be formatted as `port_number(protocol_name)`, like `443(https)`.
+  * Query Parameters:
+    * `initialDate`: `number` -> Initial time in the timeframe, in Unix timestamp in millis
+    * `endDate`: `number` -> Final time in the timeframe, in Unix timestamp in millis
+  * On successful request:
+    * HTTP Code: 200 OK
+    * Response Body: 
+```json
+{
+        "Protocol": {
+                "protocol_name": "Protocol",
+                "upload": "Total upload",
+                "download": "Total download"
+        }
+}
+```
+  * On failed request:
+    * HTTP Code: 500 Internal Server Error
+    * Response Body:
+```json
+{"error": "No data available"}
+```
+
+### `/protocols/statistics/entries`
+  * Returns a network consumption statistics of all processes stored in the database. A time frame can be used to filter the applications.
+  * Query Parameters:
+    * `initialDate`: `number` -> Initial time in the timeframe, in Unix timestamp in millis
+    * `endDate`: `number` -> Final time in the timeframe, in Unix timestamp in millis
+  * On successful request:
+    * HTTP Code: 200 OK
+    * Response Body: 
+```json
+[
+{
+        "Protocol": {
+                "protocol_name": "Protocol",
+                "upload": "Total upload",
+                "download": "Total download"
+        }
+},
+]
+```
+  * On failed request:
+    * HTTP Code: 500 Internal Server Error
+    * Response Body:
+```json
+{"error": "No data available"}
+```
+
